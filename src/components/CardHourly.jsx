@@ -29,6 +29,10 @@ function CardHourly({ forecast }) {
     return () => observer.disconnect();
   }, [forecast]);
 
+  useEffect(() => {
+    setStartIndex(0);
+  }, [forecast]);
+
   if (!forecast) {
     return (
       <div className="card grow">

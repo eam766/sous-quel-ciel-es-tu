@@ -35,13 +35,13 @@ export function getWeatherIcon(weatherCode, dt, timezoneOffset) {
   }
 
   // Quelques nuages (peu nuageux)
-  if (weatherCode === 801) {
+  if (weatherCode === 801 || weatherCode === 802) {
     return isNight ? moon_clouds : few_clouds;
   }
 
   // Nuageux / très nuageux
-  if (weatherCode === 802 || weatherCode === 803 || weatherCode === 804) {
-    return isNight ? moon_clouds : clouds;
+  if (weatherCode === 803 || weatherCode === 804) {
+    return clouds;
   }
 
   // Par défaut
