@@ -8,8 +8,9 @@ import snowy from "../assets/Snowy_bckg.png";
 import snowyNight from "../assets/Snowy_night_bckg.png";
 import thunderstorm from "../assets/thunderstorm_bckg.png";
 
-export function getWeatherBackground(weatherCode, iconCode) {
-  const isNight = iconCode?.endsWith("n");
+export function getWeatherBackground(weatherCode, dt, timezoneOffset) {
+  const localHour = getLocalHour(dt, timezoneOffset);
+  const isNight = localHour < 6 || localHour >= 20;
   const code = Math.floor(weatherCode / 100);
 
   // Orage
@@ -48,4 +49,10 @@ export function getWeatherBackground(weatherCode, iconCode) {
   }
 
   return isNight ? clearNight : clear;
+}
+
+function getLocalHour(dt, timezoneOffset) {
+  const utcMs = dt * 1000;
+  const localMs = utcMs + timezoneOffset * 1000;
+  return new Date(localMs).getUTCHours();
 }

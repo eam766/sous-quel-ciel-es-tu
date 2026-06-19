@@ -41,7 +41,7 @@ function Weather() {
     : false;
 
   const backgroundImage = weather
-    ? getWeatherBackground(weather.weather[0].id, weather.weather[0].icon)
+    ? getWeatherBackground(weather.weather[0].id, weather.dt, weather.timezone)
     : null;
 
   return (
