@@ -1,0 +1,30 @@
+#loading-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 1000;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+#loading-bar {
+  height: 100%;
+  width: 40%;
+  background-color: #fde8c8;
+  border-radius: 2px;
+  animation: loadingMove 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingMove {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}

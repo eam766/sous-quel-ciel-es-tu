@@ -1,0 +1,33 @@
+#left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 310px;
+}
+
+#temp-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#weather-icon {
+  width: 110px;
+  height: 110px;
+}
+
+#city-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#city-card p {
+  word-wrap: break-word;
+}
+
+#city-name {
+  max-width: 85%;
+}

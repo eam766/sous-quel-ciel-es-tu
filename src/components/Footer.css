@@ -1,0 +1,22 @@
+#app-footer {
+  margin-top: 60px;
+  padding: 16px 0;
+  text-align: center;
+  color: white;
+  opacity: 0.7;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: var(--color-card);
+  border-radius: 12px;
+}
+
+#app-footer a {
+  color: white;
+  text-decoration: underline;
+}
+
+#app-footer a:hover {
+  opacity: 1;
+}

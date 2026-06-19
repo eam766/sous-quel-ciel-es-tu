@@ -1,0 +1,44 @@
+#hourly-card {
+  margin-top: 20px;
+}
+
+#hourly-carousel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#hourly-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+#hourly-viewport #forecast-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+#hourly-viewport .forecast-card {
+  flex: 0 0 calc((100% - 60px) / 6);
+}
+
+.hourly-arrow {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.hourly-arrow:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.hourly-arrow:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}

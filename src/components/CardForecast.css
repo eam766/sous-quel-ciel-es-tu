@@ -1,0 +1,19 @@
+#forecast-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.forecast-card {
+  flex: 1;
+  min-width: 120px;
+  border: solid 1px white;
+}
+
+#weather-icon-forecast {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+}
