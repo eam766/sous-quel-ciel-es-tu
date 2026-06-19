@@ -21,7 +21,6 @@ function Weather() {
   const navigate = useNavigate();
   const { weather, forecast, cityDetails, searchCity, loading } = useWeather();
   const { favorites, toggleFavorite, isFavorite } = useFavorites();
-  console.log("toggleFavorite:", toggleFavorite);
 
   useEffect(() => {
     searchCity({

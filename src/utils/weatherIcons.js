@@ -9,8 +9,9 @@ import snow from "../assets/snow.gif";
 import moon from "../assets/moon_2.gif";
 import moon_clouds from "../assets/moon_clouds_2.gif";
 
-export function getWeatherIcon(weatherCode, iconCode) {
-  const isNight = iconCode?.endsWith("n");
+export function getWeatherIcon(weatherCode, dt, timezoneOffset) {
+  const localHour = getLocalHour(dt, timezoneOffset);
+  const isNight = localHour < 6 || localHour >= 20;
   const code = Math.floor(weatherCode / 100);
 
   // Orage
@@ -45,4 +46,10 @@ export function getWeatherIcon(weatherCode, iconCode) {
 
   // Par défaut
   return isNight ? moon : sun;
+}
+
+function getLocalHour(dt, timezoneOffset) {
+  const utcMs = dt * 1000;
+  const localMs = utcMs + timezoneOffset * 1000;
+  return new Date(localMs).getUTCHours();
 }

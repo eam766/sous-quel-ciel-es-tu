@@ -1,5 +1,6 @@
 import "./CardForecast.css";
 import { getWeatherIcon } from "../utils/weatherIcons";
+import { getLocalTimeFromTimestamp } from "../utils/localTime";
 
 function CardForecast({ forecast }) {
   if (!forecast) {
@@ -10,32 +11,58 @@ function CardForecast({ forecast }) {
     );
   }
 
-  // On garde seulement une entrée par jour (à midi)
-  const dailyForecast = forecast.list.filter((item) =>
-    item.dt_txt.includes("12:00:00"),
-  );
+  const timezone = forecast.city.timezone;
+
+  // Regroupe les tranches par jour (heure locale)
+  const groupedByDay = {};
+  forecast.list.forEach((item) => {
+    const localDate = getLocalTimeFromTimestamp(item.dt, timezone);
+    const dayKey = localDate.toISOString().slice(0, 10); // YYYY-MM-DD
+
+    const hourDiff = Math.abs(localDate.getUTCHours() - 12);
+
+    if (
+      !groupedByDay[dayKey] ||
+      hourDiff <
+        Math.abs(
+          getLocalTimeFromTimestamp(
+            groupedByDay[dayKey].dt,
+            timezone,
+          ).getUTCHours() - 12,
+        )
+    ) {
+      groupedByDay[dayKey] = item;
+    }
+  });
+
+  const dailyForecast = Object.values(groupedByDay).slice(0, 5);
 
   return (
     <div className="card grow">
       <p className="text-xl font-bold">Prévisions pour les 5 prochains jours</p>
       <div id="forecast-row">
         {dailyForecast.map((item) => {
+          const localDate = getLocalTimeFromTimestamp(item.dt, timezone);
+
           const weatherIcon = getWeatherIcon(
             item.weather[0].id,
-            item.weather[0].icon,
+            item.dt,
+            timezone,
           );
 
           return (
             <div key={item.dt} className="card forecast-card">
               <p className="text-lg">
-                {new Date(item.dt_txt).toLocaleDateString("fr-CA", {
+                {localDate.toLocaleDateString("fr-CA", {
                   weekday: "short",
+                  timeZone: "UTC",
                 })}
               </p>
               <p className="text-lg">
-                {new Date(item.dt_txt).toLocaleDateString("fr-CA", {
+                {localDate.toLocaleDateString("fr-CA", {
                   day: "numeric",
                   month: "long",
+                  timeZone: "UTC",
                 })}
               </p>
               <br />

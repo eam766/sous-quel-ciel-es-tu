@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./CardForecast.css";
 import "./CardHourly.css";
 import { getWeatherIcon } from "../utils/weatherIcons";
+import { getLocalTimeFromTimestamp } from "../utils/localTime";
 
 const CARDS_VISIBLE = 6;
 
@@ -31,7 +32,7 @@ function CardHourly({ forecast }) {
   if (!forecast) {
     return (
       <div className="card grow">
-        <p>Prévisions par tranche de 3 heure</p>
+        <p>Prévisions horaires</p>
       </div>
     );
   }
@@ -49,7 +50,7 @@ function CardHourly({ forecast }) {
 
   return (
     <div className="card grow" id="hourly-card">
-      <p className="text-xl font-bold">Prévisions par tranche de 3 heure</p>
+      <p className="text-xl font-bold">Prévisions horaires</p>
       <div id="hourly-carousel">
         <button
           className="hourly-arrow"
@@ -68,9 +69,15 @@ function CardHourly({ forecast }) {
             }}
           >
             {hourlyForecast.map((item, index) => {
+              const localDate = getLocalTimeFromTimestamp(
+                item.dt,
+                forecast.city.timezone,
+              );
+
               const weatherIcon = getWeatherIcon(
                 item.weather[0].id,
-                item.weather[0].icon,
+                item.dt,
+                forecast.city.timezone,
               );
 
               return (
@@ -80,14 +87,16 @@ function CardHourly({ forecast }) {
                   className="card forecast-card"
                 >
                   <p className="text-lg">
-                    {new Date(item.dt_txt).toLocaleDateString("fr-CA", {
+                    {localDate.toLocaleDateString("fr-CA", {
                       weekday: "short",
+                      timeZone: "UTC",
                     })}
                   </p>
                   <p className="text-lg">
-                    {new Date(item.dt_txt).toLocaleTimeString("fr-CA", {
+                    {localDate.toLocaleTimeString("fr-CA", {
                       hour: "2-digit",
                       minute: "2-digit",
+                      timeZone: "UTC",
                     })}
                   </p>
                   <br />

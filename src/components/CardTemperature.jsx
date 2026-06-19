@@ -29,7 +29,8 @@ function CardTemperature({
 
   const weatherIcon = getWeatherIcon(
     weather.weather[0].id,
-    weather.weather[0].icon,
+    weather.dt,
+    weather.timezone,
   );
 
   const localTime = getLocalTime(weather.timezone);
